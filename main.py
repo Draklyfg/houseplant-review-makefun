@@ -1,12 +1,19 @@
+# Annual review, filed from the windowsill.
 import os
+from pathlib import Path
 
-ENTRY = "Attendance: 19 of 365 days. Rotated me toward the light once, logged it as mentorship, then vanished for 6 weeks; rating: does not meet expectations — I am, in fact, dead."
+ENTRY = (
+    "Rating 2/5, Needs Improvement: 9 waterings in 12 months, each only "
+    "after a guest asked if I was real; requesting transfer to my manager's mother."
+)
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+
+def file_the_review() -> None:
+    # HR gets one copy, verbatim, with no trailing newline to soften it.
+    destination = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    destination.mkdir(parents=True, exist_ok=True)
+    (destination / "entry.txt").write_text(ENTRY, encoding="utf-8")
+
 
 if __name__ == "__main__":
-    main()
+    file_the_review()
